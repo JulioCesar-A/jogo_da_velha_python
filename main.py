@@ -26,6 +26,28 @@ while True:
             print(f"Partida iniciada: {jogadores[0]["nome"]} x {jogadores[1]["nome"]}")
             print("Boa sorte")
 
+            #Lógica do jogo
+
+
+            #Placar de fim de jogo
+
+
+            print("Deseja iniciar uma nova partida?")
+            print("1 - Sim")
+            print("2 - Não")
+
+            opcao = int(input("-> "))
+
+            match opcao:
+                case 1:
+                    print("Revanche confirmada")
+
+                case 2:
+                    print(f"Finalizando jogo...\nAté mais!")
+                    break
+                case _:
+                    print("Opção inválida!, Tente novamente")
+
         case 2:
             print("Saindo do jogo, Aguarde.")
             break
