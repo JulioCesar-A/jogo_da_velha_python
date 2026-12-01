@@ -47,6 +47,14 @@ git clone https://github.com/mikaellydiniz604-hub/jogo_da_velha_python.git
 cd jogo_da_velha_python
 ```
 
+<h3>Instalando as Dependências</h3>
+
+Instale as dependências necessárias para executar o projeto:
+
+```bash
+pip install -r requirements.txt
+```
+
 <h3>Execute o projeto</h3>
 
 ```bash
