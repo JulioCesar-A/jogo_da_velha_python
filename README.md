@@ -12,7 +12,6 @@
 
 <ul>
     <li>Python 3.13</li>
-    <li>inputimeout</li>
     <li>colorama</li>
 </ul>
 
