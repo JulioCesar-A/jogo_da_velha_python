@@ -1,4 +1,4 @@
-# Menu do (Jogo em Velha)
+from utility import *
 
 jogadores = [{
 "nome" : "",
@@ -12,8 +12,8 @@ jogadores = [{
 
 while True:
 
-    print("1 - Iniciar Jogo")
-    print("2 - Sair do jogo")
+    # Menu do (Jogo em Velha)
+    menu_inicial()
 
     escolha = int(input("-> "))
 
@@ -88,10 +88,10 @@ while True:
                         print("Revanche confirmada")
                         continue
                     case "2":
-                        print(f"Finalizando jogo...\nAté mais!")
+                        mensagem_saida(f"Finalizando jogo...\nAté mais!")
                         break
         case 2:
-            print("Saindo do jogo, Aguarde.")
+            mensagem_saida("Saindo do jogo, Aguarde.")
             break
         case _:
             print("Opção inválida, por favor escolha uma opção válida.")
