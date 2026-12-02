@@ -1,15 +1,16 @@
-# Menu do (Jogo em Velha) usuario:
-while True:
+# Menu do (Jogo em Velha)
 
-    jogadores = [{
-    "nome" : "",
-    "marcador" : "X",
-    "pontos" : 0
-    }, {
-    "nome" : "",
-    "marcador" : "O",
-    "pontos" : 0
-    }]
+jogadores = [{
+"nome" : "",
+"marcador" : "X",
+"pontos" : 0
+}, {
+"nome" : "",
+"marcador" : "O",
+"pontos" : 0
+}]
+
+while True:
 
     print("1 - Iniciar Jogo")
     print("2 - Sair do jogo")
@@ -19,35 +20,76 @@ while True:
     match escolha:
         case 1:
             print("Iniciando...")
+
+            # Cadastro dos jogadores
             for indice, jogador in enumerate(jogadores):
                 nome_jogador = input(f"Digite o nome do jogador {indice + 1}: ")
                 jogadores[indice]["nome"] = nome_jogador
 
-            print(f"Partida iniciada: {jogadores[0]["nome"]} x {jogadores[1]["nome"]}")
-            print("Boa sorte")
 
-            #Lógica do jogo
+            # Loop das partidas
+            while True:
+                tabuleiro = [None] * 9
+                cont_jogadas = 0
+                print(f"Partida iniciada: {jogadores[0]["nome"]} x {jogadores[1]["nome"]}")
+                print("Boa sorte")
 
+                                
+                # Lógica do jogo
+                while None in tabuleiro:
 
-            #Placar de fim de jogo
+                    mostrar_tabuleiro(tabuleiro)
 
+                    for jogador in jogadores:
 
-            print("Deseja iniciar uma nova partida?")
-            print("1 - Sim")
-            print("2 - Não")
+                        jogada_valida = False
 
-            opcao = int(input("-> "))
+                        while not jogada_valida:
+                            posicao = int(input(
+                                f"Jogador {jogador['nome']} escolha uma posição: "
+                            ))
 
-            match opcao:
-                case 1:
-                    print("Revanche confirmada")
+                            jogada_valida = realizar_jogada(
+                                tabuleiro, posicao, jogador["marcador"]
+                            )
 
-                case 2:
-                    print(f"Finalizando jogo...\nAté mais!")
+                        cont_jogadas += 1
+
+                        if cont_jogadas >= 5:
+                            if verificar_vitoria(tabuleiro, jogadores):
+                                mostrar_tabuleiro(tabuleiro)
+                                break
+
+                        if verificar_empate(tabuleiro):
+                            mostrar_tabuleiro(tabuleiro)
+                            break
+
+                    else:
+                        continue
+
                     break
-                case _:
-                    print("Opção inválida!, Tente novamente")
 
+                mensagem_resultado(jogadores)
+                    
+                opcao = ""
+
+                while opcao not in ("1", "2"):
+                    print("Deseja iniciar uma nova partida?")
+                    print("1 - Sim")
+                    print("2 - Não")
+
+                    opcao = input("-> ")
+
+                    if opcao not in ("1", "2"):
+                        print("Opção inválida! Tente novamente.")
+
+                match opcao:
+                    case "1":
+                        print("Revanche confirmada")
+                        continue
+                    case "2":
+                        print(f"Finalizando jogo...\nAté mais!")
+                        break
         case 2:
             print("Saindo do jogo, Aguarde.")
             break
