@@ -8,7 +8,8 @@ def verificar_vitoria(tabuleiro : list, jogadores : list[dict]):
     if tabuleiro[a] == tabuleiro[b] == tabuleiro[c] and tabuleiro[a] is not None:
       for i, jogador in enumerate(jogadores):
         if jogador['marcador'] == tabuleiro[a]:
-          print(f"Jogador {i + 1} - {jogador['nome']}")
+          print(f"Jogador {i + 1} - {jogador['nome']} venceu")
+          jogador['pontos'] += 1
           return True
         
   return False
